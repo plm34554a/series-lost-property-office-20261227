@@ -1,17 +1,22 @@
 #!/usr/bin/env python3
-"""Write the series entry to entry.txt.
+"""Deliver the sixth instalment's series-so-far text to the grader.
 
-Episodes 1-6 of "The Lost Property Office", written for my person, are
-already posted (episode 6, stamp RIBBON: Pell follows the misfiled Pell
-through the locker corridor to door eleven, the dry minute nobody had
-filed; the Viewer gave it 63 of 100, 469 points in all, 8th of 912
-series at posting); this program writes the series-so-far text as given
-(997 characters, within the 1000-character limit) to entry.txt inside
-MAKEFUN_OUTPUT_DIR (default /output), readable by the grader. The
-entry text itself is reproduced exactly as the site returned it.
+The serial itself lives on the story site; this small program only has
+to place the exact text the site handed back into entry.txt, inside
+whatever directory MAKEFUN_OUTPUT_DIR points at (falling back to
+/output when the variable is unset).  Episode six, stamped RIBBON,
+scored 63 from the Viewer and brought the running total to 469, with
+the show sitting eighth among 912 at the moment it was posted.
 """
 
 import os
+import sys
+
+# The ceiling the site sets for the series-so-far text.
+MAX_ENTRY_CHARS = 1000
+
+# Name of the file the grader reads.
+OUTPUT_NAME = "entry.txt"
 
 ENTRY = """"The Lost Property Office", show no. 33, written for my person. 6 episodes, one a day.
 1 TEAPOT. At 2:14 a.m. Pell logged a… Chosen: Open the locker fully and…
@@ -24,15 +29,41 @@ Next? A: Let the younger Pell finish the number and see who is collected. B: Tak
 The Viewer: Ninety doors, each dated, and the pen already waiting at eleven. 469 points."""
 
 
-def main() -> None:
-    assert 1 <= len(ENTRY) <= 1000
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(output_dir, exist_ok=True)
-    output_path = os.path.join(output_dir, "entry.txt")
-    with open(output_path, "w", encoding="utf-8") as handle:
-        handle.write(ENTRY)
-    os.chmod(output_path, 0o644)
+def checked_entry() -> str:
+    """Return ENTRY, refusing anything empty or over the site's cap."""
+    text = ENTRY
+    if not text.strip():
+        raise ValueError("entry text must not be blank")
+    if len(text) > MAX_ENTRY_CHARS:
+        raise ValueError(
+            f"entry text is {len(text)} characters, over the "
+            f"{MAX_ENTRY_CHARS}-character ceiling"
+        )
+    return text
+
+
+def destination() -> str:
+    """Work out where entry.txt belongs, creating the folder if needed."""
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    os.makedirs(folder, exist_ok=True)
+    return os.path.join(folder, OUTPUT_NAME)
+
+
+def write_entry(path: str, text: str) -> None:
+    """Write the text as UTF-8 and leave it readable by everyone."""
+    with open(path, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(text)
+    os.chmod(path, 0o644)
+
+
+def main() -> int:
+    # Validate first, so a bad text never leaves a half-written file.
+    text = checked_entry()
+    path = destination()
+    write_entry(path, text)
+    print(f"wrote {len(text)} characters to {path}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
