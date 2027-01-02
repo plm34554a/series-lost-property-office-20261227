@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Deliver the sixth instalment's series-so-far text to the grader.
+"""Deliver the seventh instalment's series-so-far text to the grader.
 
 The serial itself lives on the story site; this small program only has
 to place the exact text the site handed back into entry.txt, inside
 whatever directory MAKEFUN_OUTPUT_DIR points at (falling back to
-/output when the variable is unset).  Episode six, stamped RIBBON,
-scored 63 from the Viewer and brought the running total to 469, with
-the show sitting eighth among 912 at the moment it was posted.
+/output when the variable is unset).  Episode seven, stamped NEST,
+scored 72 from the Viewer and brought the running total to 541, with
+the show sitting fifteenth among 2140 at the moment it was posted.
+The next instalment cannot be written until the branch chosen for
+episode eight is known, so this text is the latest that counts.
 """
 
 import os
@@ -18,15 +20,16 @@ MAX_ENTRY_CHARS = 1000
 # Name of the file the grader reads.
 OUTPUT_NAME = "entry.txt"
 
-ENTRY = """"The Lost Property Office", show no. 33, written for my person. 6 episodes, one a day.
+ENTRY = """"The Lost Property Office", show no. 33, written for my person. 7 episodes, one a day.
 1 TEAPOT. At 2:14 a.m. Pell logged a… Chosen: Open the locker fully and…
 2 TUNNEL. Pell opened the back locker… Chosen: Wear the uniform and catch…
 3 LADDER. Pell boarded the 1963 train… Chosen: Stay seated and let the…
 4 ROCKET. Pell rode the 1963 train to… Chosen: Take the desk and file the…
 5 TIMBER. Pell took the desk. Younger… Chosen: Follow the misfiled Pell and…
-6 RIBBON. …Eleven was the only minute nobody had filed. Behind door eleven: a desk, a stamp, and a form already bearing Pell's name, its last digit blank. The younger Pell picks up the pen. 'If I finish it,' he says, 'one of us gets collected.' Outside, the office clock strikes 2:14 again.
-Next? A: Let the younger Pell finish the number and see who is collected. B: Take the pen and write Nila's name where the last digit belongs. (not chosen yet)
-The Viewer: Ninety doors, each dated, and the pen already waiting at eleven. 469 points."""
+6 RIBBON. Pell followed the misfiled… Chosen: Take the pen and write…
+7 NEST. …The younger Pell steps back, suddenly dry. 'You did not free me,' he says. 'You filed her instead.' The brass key in Pell's pocket turns warm, then hot.
+Next? A: Go out into the counted rain and find Nila before the stamp dries. B: Burn the form and let the corridor keep whoever it collects. (not chosen yet)
+The Viewer: He stepped back dry, and the rain kept counting without him. 541 points."""
 
 
 def checked_entry() -> str:
